@@ -190,6 +190,7 @@ class PLVMediaPlayerFeedVideoItemFragment : Fragment() {
             return
         }
 
+        lastOrientation = rootContainer!!.resources.configuration.orientation
         rootContainer!!.removeAllViews()
         if (handleOnEnterBackgroundComponent != null) {
             rootContainer!!.addView(handleOnEnterBackgroundComponent)

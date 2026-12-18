@@ -32,7 +32,6 @@ import net.polyv.android.player.scenes.feed.R
 import net.polyv.android.player.sdk.PLVDeviceManager.getNavigationBarHeight
 import net.polyv.android.player.sdk.PLVDeviceManager.getStatusBarHeight
 import net.polyv.android.player.sdk.foundation.graphics.dp
-import net.polyv.android.player.sdk.foundation.graphics.getScreenWidth
 import net.polyv.android.player.sdk.foundation.lang.PLVRememberState.Companion.rememberStateOf
 import net.polyv.android.player.sdk.foundation.lang.requireNotNull
 
@@ -113,6 +112,14 @@ class PLVMediaPlayerFeedPortraitItemLayout @JvmOverloads constructor(
                 onChangeVideoSize()
             }
     }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        // 开合屏幕可能只改变窗口宽度，视频尺寸本身不变，也需要重新计算容器高度。
+        if (w != oldw) {
+            onChangeVideoSize()
+        }
+    }
     // </editor-fold>
 
     // <editor-fold defaultstate="collapsed" desc="Layout-方法-播放器皮肤-点击事件处理">
@@ -152,7 +159,7 @@ class PLVMediaPlayerFeedPortraitItemLayout @JvmOverloads constructor(
 
     // <editor-fold defaultstate="collapsed" desc="Layout-方法-响应视频尺寸变化的处理逻辑">
     private fun onChangeVideoSize() {
-        if (currentVideoRatioWidthHeight <= 0) {
+        if (currentVideoRatioWidthHeight <= 0 || width <= 0) {
             return
         }
         val isPortraitVideo = currentVideoRatioWidthHeight < 1
@@ -167,7 +174,7 @@ class PLVMediaPlayerFeedPortraitItemLayout @JvmOverloads constructor(
             lp.height = 211.dp().px()
         } else {
             lp.width = ViewGroup.LayoutParams.MATCH_PARENT
-            lp.height = (getScreenWidth().px() / currentVideoRatioWidthHeight).toInt()
+            lp.height = (width / currentVideoRatioWidthHeight).toInt()
         }
         if (isPortraitVideo && mediaOutputMode != PLVMediaOutputMode.AUDIO_ONLY) {
             lp.bottomToTop = ConstraintLayout.LayoutParams.UNSET

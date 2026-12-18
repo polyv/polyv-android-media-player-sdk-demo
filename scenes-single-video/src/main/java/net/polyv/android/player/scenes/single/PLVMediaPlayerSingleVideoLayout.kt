@@ -143,6 +143,7 @@ class PLVMediaPlayerSingleVideoLayout @JvmOverloads constructor(
     }
 
     private fun updateVideoLayout() {
+        lastOrientation = resources.configuration.orientation
         removeAllViews()
         addView(handleOnEnterBackgroundComponent)
         if (isPortrait(context)) {

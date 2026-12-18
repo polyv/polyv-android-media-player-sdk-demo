@@ -27,12 +27,12 @@
 
         <activity
             android:name=".activity.PLVMediaPlayerSingleVideoActivity"
-            android:configChanges="orientation|keyboard|screenSize"
+            android:configChanges="orientation|keyboard|screenSize|smallestScreenSize|screenLayout"
             android:exported="false" />
 
         <activity
             android:name=".activity.PLVMediaPlayerFeedVideoActivity"
-            android:configChanges="orientation|keyboard|screenSize"
+            android:configChanges="orientation|keyboard|screenSize|smallestScreenSize|screenLayout"
             android:exported="false" />
 
     </application>
